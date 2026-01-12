@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsão do Tempo - Open-Meteo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho -->
+        <header class="header">
+            <h1>☀️ Previsão do Tempo</h1>
+            <p class="subtitle">Consulte o tempo de qualquer cidade</p>
+        </header>
+
+        <!-- Seção de Busca -->
+        <section class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="cityInput" 
+                    placeholder="Digite o nome da cidade..." 
+                    autocomplete="off"
+                >
+                <button id="searchBtn">Buscar</button>
+            </div>
+            <!-- Sugestões de cidades (preenchidas automaticamente) -->
+            <div id="suggestions" class="suggestions-list"></div>
+        </section>
+
+        <!-- Mensagem de Carregamento -->
+        <div id="loading" class="loading hidden">
+            <p>🔄 Carregando informações do tempo...</p>
+        </div>
+
+        <!-- Mensagem de Erro -->
+        <div id="errorMessage" class="error-message hidden"></div>
+
+        <!-- Tempo Atual -->
+        <section id="currentWeather" class="weather-section hidden">
+            <h2>Tempo Atual</h2>
+            <div class="current-info">
+                <div class="city-info">
+                    <h3 id="cityName"></h3>
+                    <p id="currentTime" class="timestamp"></p>
+                </div>
+                <div class="weather-details">
+                    <div class="weather-card" id="temperatureCard">
+                        <span class="weather-icon">🌡️</span>
+                        <div>
+                            <p class="label">Temperatura</p>
+                            <p id="temperature" class="value"></p>
+                        </div>
+                    </div>
+                    <div class="weather-card">
+                        <span class="weather-icon">💨</span>
+                        <div>
+                            <p class="label">Vento</p>
+                            <p id="windSpeed" class="value"></p>
+                            <p id="windDirection" class="wind-direction"></p>
+                        </div>
+                    </div>
+                    <div class="weather-card">
+                        <span class="weather-icon">☁️</span>
+                        <div>
+                            <p class="label">Condição</p>
+                            <p id="weatherCondition" class="value condition-text"></p>
+                        </div>
+                    </div>
+                    <div class="weather-card">
+                        <span class="weather-icon">💧</span>
+                        <div>
+                            <p class="label">Umidade</p>
+                            <p id="humidity" class="value"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Previsão Horária -->
+        <section id="hourlyForecast" class="forecast-section hidden">
+            <h2>Previsão Horária (Próximas 5 Horas)</h2>
+            <div class="table-wrapper">
+                <table class="forecast-table">
+                    <thead>
+                        <tr>
+                            <th>Hora</th>
+                            <th>Temperatura</th>
+                            <th>Umidade</th>
+                            <th>Precipitação</th>
+                            <th>Cobertura de Nuvens</th>
+                        </tr>
+                    </thead>
+                    <tbody id="forecastTableBody">
+                        <!-- Preenchido dinamicamente via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Rodapé -->
+        <footer class="footer">
+            <p>Dados fornecidos por <strong>Open-Meteo</strong> | Dados atualizados em tempo real</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

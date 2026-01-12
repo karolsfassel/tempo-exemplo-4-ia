@@ -1,0 +1,15 @@
+# Ignorar tudo por padrão
+/*
+
+# Exceções - arquivos que devem ser versionados
+!app.js
+!index.html
+!style.css
+!README.md
+!.gitignore
+
+# Permitir commits desses arquivos
+!/app.js
+!/index.html
+!/style.css
+!/README.md
